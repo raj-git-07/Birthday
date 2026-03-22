@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Party 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: radial-gradient(circle, #1a1a2e, #000);
+      color: white;
+    }
+
+    #openGift { display: none; }
+
+    .glow {
+      font-size: 3em;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px yellow; }
+      to { text-shadow: 0 0 30px magenta; }
+    }
+
+    .gift {
+      font-size: 50px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gift-text {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: -20px;
+    }
+
+    .gift:hover .gift-text {
+      display: block;
+    }
+
+    #openGift:checked ~ .kit {
+      display: block;
+    }
+
+    .kit {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: #111;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px gold;
+      animation: popup 0.5s forwards;
+    }
+
+    @keyframes popup {
+      to { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .name {
+      color: cyan;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .cake {
+      width: 200px;
+      margin: 50px auto;
+    }
+
+    .top, .middle, .bottom {
+      border-radius: 10px;
+    }
+
+    .top { height: 40px; background: #ffeaa7; }
+    .middle { height: 50px; background: #fd79a8; margin-top: -10px; }
+    .bottom { height: 60px; background: #ff7675; margin-top: -10px; }
+
+    .balloon {
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -100px;
+      animation: float 8s infinite;
+    }
+
+    .b1 { background: red; left: 10%; }
+    .b2 { background: blue; left: 30%; animation-delay: 2s; }
+    .b3 { background: green; left: 60%; animation-delay: 4s; }
+    .b4 { background: yellow; left: 80%; animation-delay: 1s; }
+
+    @keyframes float {
+      to { transform: translateY(-900px); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(45deg, red, yellow, blue);
+      opacity: 0.1;
+      animation: fall 10s linear infinite;
+    }
+
+    @keyframes fall {
+      to { background-position: 0 1000px; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <h1 class="glow">🎂 Happy Birthday Raj 🎉</h1>
+
+  <p>May your day be filled with happiness 💖</p>
+
+  <div class="cake">
+    <div class="top"></div>
+    <div class="middle"></div>
+    <div class="bottom"></div>
+  </div>
+
+  <!-- Checkbox -->
+  <input type="checkbox" id="openGift">
+
+  <!-- Gift -->
+  <label for="openGift" class="gift">
+    🎁
+    <span class="gift-text">Click Me 🎉</span>
+  </label>
+
+  <!-- Popup -->
+  <div class="kit">
+    <h2>🏏 MS DHONI KIT 🏏</h2>
+    <p class="name">MS DHONI</p>
+  </div>
+
+  <!-- Balloons -->
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+
+  <div class="confetti"></div>
+
+</body>
+</html>
